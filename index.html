@@ -1,0 +1,1181 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>東京都西部クエストログ v9</title>
+<style>
+body{margin:0;background:#0f172a;color:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{padding:16px;background:#111827;border-bottom:1px solid #334155;position:sticky;top:0;z-index:20}
+h1{font-size:20px;margin:0}.sub{font-size:13px;color:#94a3b8;margin-top:4px}
+main{padding:14px;max-width:780px;margin:auto}
+input[type=radio]{display:none}
+.selector{position:sticky;top:73px;z-index:15;background:#0f172ae8;backdrop-filter:blur(8px);padding:10px 0;border-bottom:1px solid #1f2937}
+.selectorTitle{font-size:13px;color:#cbd5e1;margin:0 0 8px}
+.cityScroll{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+.cityChip{flex:0 0 auto;min-width:118px;background:#1e293b;border:1px solid #334155;border-radius:999px;padding:10px 12px;scroll-snap-align:start}
+.cityChip b{display:block;font-size:14px}.cityChip span{display:block;color:#fde047;font-size:12px;margin-top:2px}
+.card{background:#1e293b;border:1px solid #334155;border-radius:16px;padding:14px;margin:12px 0}
+.hero{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.panel{display:none}.small{font-size:12px;color:#94a3b8}.stars{font-size:26px;color:#fde047;white-space:nowrap}
+.quest{background:#0b1220;border:1px solid #334155;border-radius:14px;padding:12px;margin:10px 0}
+.qhead{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.badge{font-size:12px;font-weight:800;border-radius:999px;padding:4px 8px}
+.main{background:#60a5fa;color:#082f49}.easy{background:#22c55e;color:#052e16}.normal{background:#eab308;color:#422006}.hard{background:#ef4444;color:#450a0a}
+.qtitle{font-weight:800}.qdesc{font-size:13px;color:#cbd5e1;margin:6px 0 10px}
+.checkrow{display:flex;gap:10px;align-items:center;margin:8px 0}.checkrow input{width:22px;height:22px}
+label{display:block;color:#cbd5e1;font-size:13px;margin:10px 0 6px}
+input,textarea{width:100%;font-size:16px;border-radius:12px;border:1px solid #334155;background:#0b1220;color:#f8fafc;padding:12px;box-sizing:border-box}
+.filelabel input{margin-top:6px}textarea{min-height:76px}
+#tab-higashimurayama:checked ~ .panels #panel-higashimurayama{display:block}#tab-kiyose:checked ~ .panels #panel-kiyose{display:block}#tab-higashikurume:checked ~ .panels #panel-higashikurume{display:block}#tab-kodaira:checked ~ .panels #panel-kodaira{display:block}#tab-higashiyamato:checked ~ .panels #panel-higashiyamato{display:block}#tab-musashimurayama:checked ~ .panels #panel-musashimurayama{display:block}#tab-nishitokyo:checked ~ .panels #panel-nishitokyo{display:block}#tab-kokubunji:checked ~ .panels #panel-kokubunji{display:block}#tab-kunitachi:checked ~ .panels #panel-kunitachi{display:block}#tab-koganei:checked ~ .panels #panel-koganei{display:block}#tab-tachikawa:checked ~ .panels #panel-tachikawa{display:block}#tab-fuchu:checked ~ .panels #panel-fuchu{display:block}#tab-musashino:checked ~ .panels #panel-musashino{display:block}#tab-mitaka:checked ~ .panels #panel-mitaka{display:block}#tab-akishima:checked ~ .panels #panel-akishima{display:block}#tab-chofu:checked ~ .panels #panel-chofu{display:block}#tab-komae:checked ~ .panels #panel-komae{display:block}#tab-hino:checked ~ .panels #panel-hino{display:block}#tab-fussa:checked ~ .panels #panel-fussa{display:block}#tab-mizuho:checked ~ .panels #panel-mizuho{display:block}#tab-tama:checked ~ .panels #panel-tama{display:block}#tab-inagi:checked ~ .panels #panel-inagi{display:block}#tab-hamura:checked ~ .panels #panel-hamura{display:block}#tab-hinode:checked ~ .panels #panel-hinode{display:block}#tab-hachioji:checked ~ .panels #panel-hachioji{display:block}#tab-akiruno:checked ~ .panels #panel-akiruno{display:block}#tab-ome:checked ~ .panels #panel-ome{display:block}#tab-machida:checked ~ .panels #panel-machida{display:block}#tab-okutama:checked ~ .panels #panel-okutama{display:block}#tab-hinohara:checked ~ .panels #panel-hinohara{display:block}
+#tab-higashimurayama:checked ~ .selector label[for=tab-higashimurayama],#tab-kiyose:checked ~ .selector label[for=tab-kiyose],#tab-higashikurume:checked ~ .selector label[for=tab-higashikurume],#tab-kodaira:checked ~ .selector label[for=tab-kodaira],#tab-higashiyamato:checked ~ .selector label[for=tab-higashiyamato],#tab-musashimurayama:checked ~ .selector label[for=tab-musashimurayama],#tab-nishitokyo:checked ~ .selector label[for=tab-nishitokyo],#tab-kokubunji:checked ~ .selector label[for=tab-kokubunji],#tab-kunitachi:checked ~ .selector label[for=tab-kunitachi],#tab-koganei:checked ~ .selector label[for=tab-koganei],#tab-tachikawa:checked ~ .selector label[for=tab-tachikawa],#tab-fuchu:checked ~ .selector label[for=tab-fuchu],#tab-musashino:checked ~ .selector label[for=tab-musashino],#tab-mitaka:checked ~ .selector label[for=tab-mitaka],#tab-akishima:checked ~ .selector label[for=tab-akishima],#tab-chofu:checked ~ .selector label[for=tab-chofu],#tab-komae:checked ~ .selector label[for=tab-komae],#tab-hino:checked ~ .selector label[for=tab-hino],#tab-fussa:checked ~ .selector label[for=tab-fussa],#tab-mizuho:checked ~ .selector label[for=tab-mizuho],#tab-tama:checked ~ .selector label[for=tab-tama],#tab-inagi:checked ~ .selector label[for=tab-inagi],#tab-hamura:checked ~ .selector label[for=tab-hamura],#tab-hinode:checked ~ .selector label[for=tab-hinode],#tab-hachioji:checked ~ .selector label[for=tab-hachioji],#tab-akiruno:checked ~ .selector label[for=tab-akiruno],#tab-ome:checked ~ .selector label[for=tab-ome],#tab-machida:checked ~ .selector label[for=tab-machida],#tab-okutama:checked ~ .selector label[for=tab-okutama],#tab-hinohara:checked ~ .selector label[for=tab-hinohara]{border-color:#fde047;background:#334155;box-shadow:0 0 0 2px #fde04733}
+</style>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f172a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="東京クエスト">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+
+</head>
+<body>
+<header>
+<h1>東京都西部クエストログ v9</h1>
+<div class="sub">多摩地区30自治体版。市町村を横スクロールで選択。</div>
+</header>
+<main>
+<input type="radio" name="city" id="tab-higashimurayama" checked><input type="radio" name="city" id="tab-kiyose" ><input type="radio" name="city" id="tab-higashikurume" ><input type="radio" name="city" id="tab-kodaira" ><input type="radio" name="city" id="tab-higashiyamato" ><input type="radio" name="city" id="tab-musashimurayama" ><input type="radio" name="city" id="tab-nishitokyo" ><input type="radio" name="city" id="tab-kokubunji" ><input type="radio" name="city" id="tab-kunitachi" ><input type="radio" name="city" id="tab-koganei" ><input type="radio" name="city" id="tab-tachikawa" ><input type="radio" name="city" id="tab-fuchu" ><input type="radio" name="city" id="tab-musashino" ><input type="radio" name="city" id="tab-mitaka" ><input type="radio" name="city" id="tab-akishima" ><input type="radio" name="city" id="tab-chofu" ><input type="radio" name="city" id="tab-komae" ><input type="radio" name="city" id="tab-hino" ><input type="radio" name="city" id="tab-fussa" ><input type="radio" name="city" id="tab-mizuho" ><input type="radio" name="city" id="tab-tama" ><input type="radio" name="city" id="tab-inagi" ><input type="radio" name="city" id="tab-hamura" ><input type="radio" name="city" id="tab-hinode" ><input type="radio" name="city" id="tab-hachioji" ><input type="radio" name="city" id="tab-akiruno" ><input type="radio" name="city" id="tab-ome" ><input type="radio" name="city" id="tab-machida" ><input type="radio" name="city" id="tab-okutama" ><input type="radio" name="city" id="tab-hinohara" >
+<section class="selector">
+<div class="selectorTitle">市町村を選択</div>
+<div class="cityScroll">
+<label class="cityChip" for="tab-higashimurayama"><b>東村山市</b><span>×1.0</span></label><label class="cityChip" for="tab-kiyose"><b>清瀬市</b><span>×1.0</span></label><label class="cityChip" for="tab-higashikurume"><b>東久留米市</b><span>×1.0</span></label><label class="cityChip" for="tab-kodaira"><b>小平市</b><span>×1.0</span></label><label class="cityChip" for="tab-higashiyamato"><b>東大和市</b><span>×1.5</span></label><label class="cityChip" for="tab-musashimurayama"><b>武蔵村山市</b><span>×1.5</span></label><label class="cityChip" for="tab-nishitokyo"><b>西東京市</b><span>×1.5</span></label><label class="cityChip" for="tab-kokubunji"><b>国分寺市</b><span>×2.0</span></label><label class="cityChip" for="tab-kunitachi"><b>国立市</b><span>×2.0</span></label><label class="cityChip" for="tab-koganei"><b>小金井市</b><span>×2.0</span></label><label class="cityChip" for="tab-tachikawa"><b>立川市</b><span>×2.0</span></label><label class="cityChip" for="tab-fuchu"><b>府中市</b><span>×2.5</span></label><label class="cityChip" for="tab-musashino"><b>武蔵野市</b><span>×2.5</span></label><label class="cityChip" for="tab-mitaka"><b>三鷹市</b><span>×2.5</span></label><label class="cityChip" for="tab-akishima"><b>昭島市</b><span>×2.5</span></label><label class="cityChip" for="tab-chofu"><b>調布市</b><span>×3.0</span></label><label class="cityChip" for="tab-komae"><b>狛江市</b><span>×3.0</span></label><label class="cityChip" for="tab-hino"><b>日野市</b><span>×3.0</span></label><label class="cityChip" for="tab-fussa"><b>福生市</b><span>×3.0</span></label><label class="cityChip" for="tab-mizuho"><b>瑞穂町</b><span>×3.0</span></label><label class="cityChip" for="tab-tama"><b>多摩市</b><span>×3.5</span></label><label class="cityChip" for="tab-inagi"><b>稲城市</b><span>×3.5</span></label><label class="cityChip" for="tab-hamura"><b>羽村市</b><span>×3.5</span></label><label class="cityChip" for="tab-hinode"><b>日の出町</b><span>×3.5</span></label><label class="cityChip" for="tab-hachioji"><b>八王子市</b><span>×4.0</span></label><label class="cityChip" for="tab-akiruno"><b>あきる野市</b><span>×4.0</span></label><label class="cityChip" for="tab-ome"><b>青梅市</b><span>×4.5</span></label><label class="cityChip" for="tab-machida"><b>町田市</b><span>×4.5</span></label><label class="cityChip" for="tab-okutama"><b>奥多摩町</b><span>×5.0</span></label><label class="cityChip" for="tab-hinohara"><b>檜原村</b><span>×5.0</span></label>
+</div>
+</section>
+<div class="panels">
+<section class="panel" id="panel-higashimurayama">
+<div class="card hero">
+<div><h2>東村山市</h2><div class="small">距離帯：0〜5km / 距離倍率：×1.0</div></div>
+<div class="stars">☆☆☆☆</div>
+</div>
+<div class="card"><h3>クエスト</h3><div class="quest">
+<div class="qhead"><span class="badge main">メイン</span><span class="qtitle">東村山市役所</span></div>
+<div class="qdesc">市役所に到達して写真撮影 / 10pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge easy">サブ1</span><span class="qtitle">志村けん銅像</span></div>
+<div class="qdesc">役所から近め。東村山駅東口方面 / 10pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge normal">サブ2</span><span class="qtitle">北山公園 花菖蒲園</span></div>
+<div class="qdesc">5月下旬〜6月上旬向きの代表スポット / 20pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge hard">サブ3</span><span class="qtitle">東村山市内でカワセミを発見</span></div>
+<div class="qdesc">場所指定なし。見つけられたらラッキー / 30pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div></div>
+<div class="card">
+<h3>記録</h3>
+<label>攻略日</label><input type="date">
+<label>歩数</label><input type="number" placeholder="例：18452">
+<label>移動距離 km</label><input type="number" step="0.1" placeholder="例：12.5">
+<label>消費カロリー kcal</label><input type="number" placeholder="例：650">
+<label>感想</label><textarea placeholder="感想を書く"></textarea>
+</div>
+</section><section class="panel" id="panel-kiyose">
+<div class="card hero">
+<div><h2>清瀬市</h2><div class="small">距離帯：0〜5km / 距離倍率：×1.0</div></div>
+<div class="stars">☆☆☆☆</div>
+</div>
+<div class="card"><h3>クエスト</h3><div class="quest">
+<div class="qhead"><span class="badge main">メイン</span><span class="qtitle">清瀬市役所</span></div>
+<div class="qdesc">市役所に到達して写真撮影 / 10pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge easy">サブ1</span><span class="qtitle">清瀬市郷土博物館周辺</span></div>
+<div class="qdesc">役所から比較的近いスポット / 10pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge normal">サブ2</span><span class="qtitle">中里緑地保全地域</span></div>
+<div class="qdesc">役所から離れた自然スポット / 20pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge hard">サブ3</span><span class="qtitle">清瀬市内でホタル・季節の生き物を発見</span></div>
+<div class="qdesc">5月下旬〜6月上旬の運要素 / 30pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div></div>
+<div class="card">
+<h3>記録</h3>
+<label>攻略日</label><input type="date">
+<label>歩数</label><input type="number" placeholder="例：18452">
+<label>移動距離 km</label><input type="number" step="0.1" placeholder="例：12.5">
+<label>消費カロリー kcal</label><input type="number" placeholder="例：650">
+<label>感想</label><textarea placeholder="感想を書く"></textarea>
+</div>
+</section><section class="panel" id="panel-higashikurume">
+<div class="card hero">
+<div><h2>東久留米市</h2><div class="small">距離帯：0〜5km / 距離倍率：×1.0</div></div>
+<div class="stars">☆☆☆☆</div>
+</div>
+<div class="card"><h3>クエスト</h3><div class="quest">
+<div class="qhead"><span class="badge main">メイン</span><span class="qtitle">東久留米市役所</span></div>
+<div class="qdesc">市役所に到達して写真撮影 / 10pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge easy">サブ1</span><span class="qtitle">竹林公園</span></div>
+<div class="qdesc">役所から比較的行きやすい名所 / 10pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge normal">サブ2</span><span class="qtitle">落合川いこいの水辺</span></div>
+<div class="qdesc">湧水と川の代表スポット / 20pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge hard">サブ3</span><span class="qtitle">東久留米市内でカルガモの親子を発見</span></div>
+<div class="qdesc">5月下旬〜6月上旬の運要素 / 30pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div></div>
+<div class="card">
+<h3>記録</h3>
+<label>攻略日</label><input type="date">
+<label>歩数</label><input type="number" placeholder="例：18452">
+<label>移動距離 km</label><input type="number" step="0.1" placeholder="例：12.5">
+<label>消費カロリー kcal</label><input type="number" placeholder="例：650">
+<label>感想</label><textarea placeholder="感想を書く"></textarea>
+</div>
+</section><section class="panel" id="panel-kodaira">
+<div class="card hero">
+<div><h2>小平市</h2><div class="small">距離帯：0〜5km / 距離倍率：×1.0</div></div>
+<div class="stars">☆☆☆☆</div>
+</div>
+<div class="card"><h3>クエスト</h3><div class="quest">
+<div class="qhead"><span class="badge main">メイン</span><span class="qtitle">小平市役所</span></div>
+<div class="qdesc">市役所に到達して写真撮影 / 10pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge easy">サブ1</span><span class="qtitle">小平ふるさと村</span></div>
+<div class="qdesc">役所から行きやすい歴史スポット / 10pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge normal">サブ2</span><span class="qtitle">玉川上水緑道</span></div>
+<div class="qdesc">市内を歩く代表スポット / 20pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge hard">サブ3</span><span class="qtitle">小平市内でブルーベリーの実を発見</span></div>
+<div class="qdesc">小平らしい季節要素 / 30pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div></div>
+<div class="card">
+<h3>記録</h3>
+<label>攻略日</label><input type="date">
+<label>歩数</label><input type="number" placeholder="例：18452">
+<label>移動距離 km</label><input type="number" step="0.1" placeholder="例：12.5">
+<label>消費カロリー kcal</label><input type="number" placeholder="例：650">
+<label>感想</label><textarea placeholder="感想を書く"></textarea>
+</div>
+</section><section class="panel" id="panel-higashiyamato">
+<div class="card hero">
+<div><h2>東大和市</h2><div class="small">距離帯：5〜10km / 距離倍率：×1.5</div></div>
+<div class="stars">☆☆☆☆</div>
+</div>
+<div class="card"><h3>クエスト</h3><div class="quest">
+<div class="qhead"><span class="badge main">メイン</span><span class="qtitle">東大和市役所</span></div>
+<div class="qdesc">市役所に到達して写真撮影 / 10pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge easy">サブ1</span><span class="qtitle">旧日立航空機立川工場変電所</span></div>
+<div class="qdesc">役所から比較的近い戦災建造物 / 10pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge normal">サブ2</span><span class="qtitle">多摩湖</span></div>
+<div class="qdesc">役所から離れた代表スポット / 20pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge hard">サブ3</span><span class="qtitle">東大和市内で多摩湖越しの富士山を撮影</span></div>
+<div class="qdesc">天気運。見えたらラッキー / 30pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div></div>
+<div class="card">
+<h3>記録</h3>
+<label>攻略日</label><input type="date">
+<label>歩数</label><input type="number" placeholder="例：18452">
+<label>移動距離 km</label><input type="number" step="0.1" placeholder="例：12.5">
+<label>消費カロリー kcal</label><input type="number" placeholder="例：650">
+<label>感想</label><textarea placeholder="感想を書く"></textarea>
+</div>
+</section><section class="panel" id="panel-musashimurayama">
+<div class="card hero">
+<div><h2>武蔵村山市</h2><div class="small">距離帯：5〜10km / 距離倍率：×1.5</div></div>
+<div class="stars">☆☆☆☆</div>
+</div>
+<div class="card"><h3>クエスト</h3><div class="quest">
+<div class="qhead"><span class="badge main">メイン</span><span class="qtitle">武蔵村山市役所</span></div>
+<div class="qdesc">市役所に到達して写真撮影 / 10pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge easy">サブ1</span><span class="qtitle">市役所周辺の村山関連案内板・モニュメント</span></div>
+<div class="qdesc">役所近くで見つける / 10pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge normal">サブ2</span><span class="qtitle">野山北・六道山公園</span></div>
+<div class="qdesc">市内の代表的な自然スポット / 20pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge hard">サブ3</span><span class="qtitle">武蔵村山市内でキジ・タヌキなどを発見</span></div>
+<div class="qdesc">場所指定なしの運要素 / 30pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div></div>
+<div class="card">
+<h3>記録</h3>
+<label>攻略日</label><input type="date">
+<label>歩数</label><input type="number" placeholder="例：18452">
+<label>移動距離 km</label><input type="number" step="0.1" placeholder="例：12.5">
+<label>消費カロリー kcal</label><input type="number" placeholder="例：650">
+<label>感想</label><textarea placeholder="感想を書く"></textarea>
+</div>
+</section><section class="panel" id="panel-nishitokyo">
+<div class="card hero">
+<div><h2>西東京市</h2><div class="small">距離帯：5〜10km / 距離倍率：×1.5</div></div>
+<div class="stars">☆☆☆☆</div>
+</div>
+<div class="card"><h3>クエスト</h3><div class="quest">
+<div class="qhead"><span class="badge main">メイン</span><span class="qtitle">西東京市役所</span></div>
+<div class="qdesc">市役所に到達して写真撮影 / 10pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge easy">サブ1</span><span class="qtitle">田無神社</span></div>
+<div class="qdesc">役所から行きやすい代表スポット / 10pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge normal">サブ2</span><span class="qtitle">東伏見稲荷神社</span></div>
+<div class="qdesc">市内の別エリアにある名所 / 20pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge hard">サブ3</span><span class="qtitle">西東京市内で珍しい野鳥・季節の花を発見</span></div>
+<div class="qdesc">場所指定なしの運要素 / 30pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div></div>
+<div class="card">
+<h3>記録</h3>
+<label>攻略日</label><input type="date">
+<label>歩数</label><input type="number" placeholder="例：18452">
+<label>移動距離 km</label><input type="number" step="0.1" placeholder="例：12.5">
+<label>消費カロリー kcal</label><input type="number" placeholder="例：650">
+<label>感想</label><textarea placeholder="感想を書く"></textarea>
+</div>
+</section><section class="panel" id="panel-kokubunji">
+<div class="card hero">
+<div><h2>国分寺市</h2><div class="small">距離帯：10〜15km / 距離倍率：×2.0</div></div>
+<div class="stars">☆☆☆☆</div>
+</div>
+<div class="card"><h3>クエスト</h3><div class="quest">
+<div class="qhead"><span class="badge main">メイン</span><span class="qtitle">国分寺市役所</span></div>
+<div class="qdesc">市役所に到達して写真撮影 / 10pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge easy">サブ1</span><span class="qtitle">武蔵国分寺跡</span></div>
+<div class="qdesc">役所から比較的行きやすい歴史スポット / 10pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge normal">サブ2</span><span class="qtitle">お鷹の道・真姿の池湧水群</span></div>
+<div class="qdesc">市内を歩く代表的な湧水エリア / 20pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge hard">サブ3</span><span class="qtitle">国分寺市内で湧水の生き物を発見</span></div>
+<div class="qdesc">場所指定なしの運要素 / 30pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div></div>
+<div class="card">
+<h3>記録</h3>
+<label>攻略日</label><input type="date">
+<label>歩数</label><input type="number" placeholder="例：18452">
+<label>移動距離 km</label><input type="number" step="0.1" placeholder="例：12.5">
+<label>消費カロリー kcal</label><input type="number" placeholder="例：650">
+<label>感想</label><textarea placeholder="感想を書く"></textarea>
+</div>
+</section><section class="panel" id="panel-kunitachi">
+<div class="card hero">
+<div><h2>国立市</h2><div class="small">距離帯：10〜15km / 距離倍率：×2.0</div></div>
+<div class="stars">☆☆☆☆</div>
+</div>
+<div class="card"><h3>クエスト</h3><div class="quest">
+<div class="qhead"><span class="badge main">メイン</span><span class="qtitle">国立市役所</span></div>
+<div class="qdesc">市役所に到達して写真撮影 / 10pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge easy">サブ1</span><span class="qtitle">谷保天満宮</span></div>
+<div class="qdesc">役所から近めの代表スポット / 10pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge normal">サブ2</span><span class="qtitle">大学通り</span></div>
+<div class="qdesc">国立らしい街並みを歩く / 20pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge hard">サブ3</span><span class="qtitle">国立市内で季節の花・珍しい街路風景を発見</span></div>
+<div class="qdesc">場所指定なしの運要素 / 30pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div></div>
+<div class="card">
+<h3>記録</h3>
+<label>攻略日</label><input type="date">
+<label>歩数</label><input type="number" placeholder="例：18452">
+<label>移動距離 km</label><input type="number" step="0.1" placeholder="例：12.5">
+<label>消費カロリー kcal</label><input type="number" placeholder="例：650">
+<label>感想</label><textarea placeholder="感想を書く"></textarea>
+</div>
+</section><section class="panel" id="panel-koganei">
+<div class="card hero">
+<div><h2>小金井市</h2><div class="small">距離帯：10〜15km / 距離倍率：×2.0</div></div>
+<div class="stars">☆☆☆☆</div>
+</div>
+<div class="card"><h3>クエスト</h3><div class="quest">
+<div class="qhead"><span class="badge main">メイン</span><span class="qtitle">小金井市役所</span></div>
+<div class="qdesc">市役所に到達して写真撮影 / 10pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge easy">サブ1</span><span class="qtitle">滄浪泉園</span></div>
+<div class="qdesc">役所から比較的近い自然・湧水スポット / 10pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge normal">サブ2</span><span class="qtitle">江戸東京たてもの園・小金井公園</span></div>
+<div class="qdesc">市内の代表スポット / 20pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge hard">サブ3</span><span class="qtitle">小金井市内で季節の花・野鳥を発見</span></div>
+<div class="qdesc">場所指定なしの運要素 / 30pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div></div>
+<div class="card">
+<h3>記録</h3>
+<label>攻略日</label><input type="date">
+<label>歩数</label><input type="number" placeholder="例：18452">
+<label>移動距離 km</label><input type="number" step="0.1" placeholder="例：12.5">
+<label>消費カロリー kcal</label><input type="number" placeholder="例：650">
+<label>感想</label><textarea placeholder="感想を書く"></textarea>
+</div>
+</section><section class="panel" id="panel-tachikawa">
+<div class="card hero">
+<div><h2>立川市</h2><div class="small">距離帯：10〜15km / 距離倍率：×2.0</div></div>
+<div class="stars">☆☆☆☆</div>
+</div>
+<div class="card"><h3>クエスト</h3><div class="quest">
+<div class="qhead"><span class="badge main">メイン</span><span class="qtitle">立川市役所</span></div>
+<div class="qdesc">市役所に到達して写真撮影 / 10pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge easy">サブ1</span><span class="qtitle">GREEN SPRINGS</span></div>
+<div class="qdesc">役所から比較的行きやすい新名所 / 10pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge normal">サブ2</span><span class="qtitle">国営昭和記念公園</span></div>
+<div class="qdesc">市内を代表する大型公園 / 20pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge hard">サブ3</span><span class="qtitle">立川市内で昭和記念公園の季節の花・珍しい景色を発見</span></div>
+<div class="qdesc">5〜6月の花や風景の運要素 / 30pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div></div>
+<div class="card">
+<h3>記録</h3>
+<label>攻略日</label><input type="date">
+<label>歩数</label><input type="number" placeholder="例：18452">
+<label>移動距離 km</label><input type="number" step="0.1" placeholder="例：12.5">
+<label>消費カロリー kcal</label><input type="number" placeholder="例：650">
+<label>感想</label><textarea placeholder="感想を書く"></textarea>
+</div>
+</section><section class="panel" id="panel-fuchu">
+<div class="card hero">
+<div><h2>府中市</h2><div class="small">距離帯：15〜20km / 距離倍率：×2.5</div></div>
+<div class="stars">☆☆☆☆</div>
+</div>
+<div class="card"><h3>クエスト</h3><div class="quest">
+<div class="qhead"><span class="badge main">メイン</span><span class="qtitle">府中市役所</span></div>
+<div class="qdesc">市役所に到達して写真撮影 / 10pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge easy">サブ1</span><span class="qtitle">大國魂神社</span></div>
+<div class="qdesc">役所から近い府中の代表スポット / 10pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge normal">サブ2</span><span class="qtitle">府中市郷土の森博物館周辺</span></div>
+<div class="qdesc">役所から離れた散策スポット / 20pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge hard">サブ3</span><span class="qtitle">府中市内であじさい・季節イベントを発見</span></div>
+<div class="qdesc">5月下旬〜6月上旬の運要素 / 30pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div></div>
+<div class="card">
+<h3>記録</h3>
+<label>攻略日</label><input type="date">
+<label>歩数</label><input type="number" placeholder="例：18452">
+<label>移動距離 km</label><input type="number" step="0.1" placeholder="例：12.5">
+<label>消費カロリー kcal</label><input type="number" placeholder="例：650">
+<label>感想</label><textarea placeholder="感想を書く"></textarea>
+</div>
+</section><section class="panel" id="panel-musashino">
+<div class="card hero">
+<div><h2>武蔵野市</h2><div class="small">距離帯：15〜20km / 距離倍率：×2.5</div></div>
+<div class="stars">☆☆☆☆</div>
+</div>
+<div class="card"><h3>クエスト</h3><div class="quest">
+<div class="qhead"><span class="badge main">メイン</span><span class="qtitle">武蔵野市役所</span></div>
+<div class="qdesc">市役所に到達して写真撮影 / 10pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge easy">サブ1</span><span class="qtitle">武蔵野中央公園</span></div>
+<div class="qdesc">役所から近い広い公園 / 10pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge normal">サブ2</span><span class="qtitle">井の頭恩賜公園</span></div>
+<div class="qdesc">武蔵野市側の代表スポット / 20pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge hard">サブ3</span><span class="qtitle">武蔵野市内でカイツブリ・カワセミなどを発見</span></div>
+<div class="qdesc">場所指定なしの運要素 / 30pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div></div>
+<div class="card">
+<h3>記録</h3>
+<label>攻略日</label><input type="date">
+<label>歩数</label><input type="number" placeholder="例：18452">
+<label>移動距離 km</label><input type="number" step="0.1" placeholder="例：12.5">
+<label>消費カロリー kcal</label><input type="number" placeholder="例：650">
+<label>感想</label><textarea placeholder="感想を書く"></textarea>
+</div>
+</section><section class="panel" id="panel-mitaka">
+<div class="card hero">
+<div><h2>三鷹市</h2><div class="small">距離帯：15〜20km / 距離倍率：×2.5</div></div>
+<div class="stars">☆☆☆☆</div>
+</div>
+<div class="card"><h3>クエスト</h3><div class="quest">
+<div class="qhead"><span class="badge main">メイン</span><span class="qtitle">三鷹市役所</span></div>
+<div class="qdesc">市役所に到達して写真撮影 / 10pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge easy">サブ1</span><span class="qtitle">神代植物公園方面の三鷹市境周辺散策</span></div>
+<div class="qdesc">役所から比較的行きやすい緑のエリア / 10pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge normal">サブ2</span><span class="qtitle">井の頭恩賜公園・三鷹の森周辺</span></div>
+<div class="qdesc">市内の代表的散策エリア / 20pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge hard">サブ3</span><span class="qtitle">三鷹市内で玉川上水沿いの生き物・季節の花を発見</span></div>
+<div class="qdesc">場所指定なしの運要素 / 30pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div></div>
+<div class="card">
+<h3>記録</h3>
+<label>攻略日</label><input type="date">
+<label>歩数</label><input type="number" placeholder="例：18452">
+<label>移動距離 km</label><input type="number" step="0.1" placeholder="例：12.5">
+<label>消費カロリー kcal</label><input type="number" placeholder="例：650">
+<label>感想</label><textarea placeholder="感想を書く"></textarea>
+</div>
+</section><section class="panel" id="panel-akishima">
+<div class="card hero">
+<div><h2>昭島市</h2><div class="small">距離帯：15〜20km / 距離倍率：×2.5</div></div>
+<div class="stars">☆☆☆☆</div>
+</div>
+<div class="card"><h3>クエスト</h3><div class="quest">
+<div class="qhead"><span class="badge main">メイン</span><span class="qtitle">昭島市役所</span></div>
+<div class="qdesc">市役所に到達して写真撮影 / 10pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge easy">サブ1</span><span class="qtitle">アキシマエンシス周辺</span></div>
+<div class="qdesc">役所から比較的行きやすい公共スポット / 10pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge normal">サブ2</span><span class="qtitle">昭和公園</span></div>
+<div class="qdesc">市内の代表的な公園 / 20pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge hard">サブ3</span><span class="qtitle">昭島市内でくじら関連モニュメント・水辺の生き物を発見</span></div>
+<div class="qdesc">昭島らしい運要素 / 30pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div></div>
+<div class="card">
+<h3>記録</h3>
+<label>攻略日</label><input type="date">
+<label>歩数</label><input type="number" placeholder="例：18452">
+<label>移動距離 km</label><input type="number" step="0.1" placeholder="例：12.5">
+<label>消費カロリー kcal</label><input type="number" placeholder="例：650">
+<label>感想</label><textarea placeholder="感想を書く"></textarea>
+</div>
+</section><section class="panel" id="panel-chofu">
+<div class="card hero">
+<div><h2>調布市</h2><div class="small">距離帯：20〜25km / 距離倍率：×3.0</div></div>
+<div class="stars">☆☆☆☆</div>
+</div>
+<div class="card"><h3>クエスト</h3><div class="quest">
+<div class="qhead"><span class="badge main">メイン</span><span class="qtitle">調布市役所</span></div>
+<div class="qdesc">市役所に到達して写真撮影 / 10pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge easy">サブ1</span><span class="qtitle">布多天神社</span></div>
+<div class="qdesc">役所から比較的近い代表スポット / 10pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge normal">サブ2</span><span class="qtitle">深大寺</span></div>
+<div class="qdesc">市内を代表する名所 / 20pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge hard">サブ3</span><span class="qtitle">調布市内でゲゲゲ関連の像・看板を発見</span></div>
+<div class="qdesc">場所指定なしの運要素 / 30pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div></div>
+<div class="card">
+<h3>記録</h3>
+<label>攻略日</label><input type="date">
+<label>歩数</label><input type="number" placeholder="例：18452">
+<label>移動距離 km</label><input type="number" step="0.1" placeholder="例：12.5">
+<label>消費カロリー kcal</label><input type="number" placeholder="例：650">
+<label>感想</label><textarea placeholder="感想を書く"></textarea>
+</div>
+</section><section class="panel" id="panel-komae">
+<div class="card hero">
+<div><h2>狛江市</h2><div class="small">距離帯：20〜25km / 距離倍率：×3.0</div></div>
+<div class="stars">☆☆☆☆</div>
+</div>
+<div class="card"><h3>クエスト</h3><div class="quest">
+<div class="qhead"><span class="badge main">メイン</span><span class="qtitle">狛江市役所</span></div>
+<div class="qdesc">市役所に到達して写真撮影 / 10pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge easy">サブ1</span><span class="qtitle">泉龍寺・弁財天池周辺</span></div>
+<div class="qdesc">役所から近い歴史スポット / 10pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge normal">サブ2</span><span class="qtitle">多摩川河川敷</span></div>
+<div class="qdesc">市内の代表的な水辺エリア / 20pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge hard">サブ3</span><span class="qtitle">狛江市内で多摩川の水鳥・夕焼け風景を発見</span></div>
+<div class="qdesc">場所指定なしの運要素 / 30pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div></div>
+<div class="card">
+<h3>記録</h3>
+<label>攻略日</label><input type="date">
+<label>歩数</label><input type="number" placeholder="例：18452">
+<label>移動距離 km</label><input type="number" step="0.1" placeholder="例：12.5">
+<label>消費カロリー kcal</label><input type="number" placeholder="例：650">
+<label>感想</label><textarea placeholder="感想を書く"></textarea>
+</div>
+</section><section class="panel" id="panel-hino">
+<div class="card hero">
+<div><h2>日野市</h2><div class="small">距離帯：20〜25km / 距離倍率：×3.0</div></div>
+<div class="stars">☆☆☆☆</div>
+</div>
+<div class="card"><h3>クエスト</h3><div class="quest">
+<div class="qhead"><span class="badge main">メイン</span><span class="qtitle">日野市役所</span></div>
+<div class="qdesc">市役所に到達して写真撮影 / 10pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge easy">サブ1</span><span class="qtitle">日野宿本陣周辺</span></div>
+<div class="qdesc">役所から比較的行きやすい新選組関連スポット / 10pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge normal">サブ2</span><span class="qtitle">高幡不動尊</span></div>
+<div class="qdesc">市内を代表する名所 / 20pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge hard">サブ3</span><span class="qtitle">日野市内であじさい・新選組関連の展示や旗を発見</span></div>
+<div class="qdesc">5〜6月向きの運要素 / 30pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div></div>
+<div class="card">
+<h3>記録</h3>
+<label>攻略日</label><input type="date">
+<label>歩数</label><input type="number" placeholder="例：18452">
+<label>移動距離 km</label><input type="number" step="0.1" placeholder="例：12.5">
+<label>消費カロリー kcal</label><input type="number" placeholder="例：650">
+<label>感想</label><textarea placeholder="感想を書く"></textarea>
+</div>
+</section><section class="panel" id="panel-fussa">
+<div class="card hero">
+<div><h2>福生市</h2><div class="small">距離帯：20〜25km / 距離倍率：×3.0</div></div>
+<div class="stars">☆☆☆☆</div>
+</div>
+<div class="card"><h3>クエスト</h3><div class="quest">
+<div class="qhead"><span class="badge main">メイン</span><span class="qtitle">福生市役所</span></div>
+<div class="qdesc">市役所に到達して写真撮影 / 10pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge easy">サブ1</span><span class="qtitle">福生神明社周辺</span></div>
+<div class="qdesc">役所から比較的近いスポット / 10pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge normal">サブ2</span><span class="qtitle">ベースサイドストリート</span></div>
+<div class="qdesc">福生らしい街並みを歩く / 20pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge hard">サブ3</span><span class="qtitle">福生市内で横田基地関連の航空機を撮影</span></div>
+<div class="qdesc">運が良ければ見られる要素 / 30pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div></div>
+<div class="card">
+<h3>記録</h3>
+<label>攻略日</label><input type="date">
+<label>歩数</label><input type="number" placeholder="例：18452">
+<label>移動距離 km</label><input type="number" step="0.1" placeholder="例：12.5">
+<label>消費カロリー kcal</label><input type="number" placeholder="例：650">
+<label>感想</label><textarea placeholder="感想を書く"></textarea>
+</div>
+</section><section class="panel" id="panel-mizuho">
+<div class="card hero">
+<div><h2>瑞穂町</h2><div class="small">距離帯：20〜25km / 距離倍率：×3.0</div></div>
+<div class="stars">☆☆☆☆</div>
+</div>
+<div class="card"><h3>クエスト</h3><div class="quest">
+<div class="qhead"><span class="badge main">メイン</span><span class="qtitle">瑞穂町役場</span></div>
+<div class="qdesc">町役場に到達して写真撮影 / 10pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge easy">サブ1</span><span class="qtitle">瑞穂ビューパーク</span></div>
+<div class="qdesc">役場から比較的行きやすい展望系スポット / 10pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge normal">サブ2</span><span class="qtitle">六道山公園</span></div>
+<div class="qdesc">町内の代表的な自然スポット / 20pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge hard">サブ3</span><span class="qtitle">瑞穂町内で茶畑・富士山・野鳥などを発見</span></div>
+<div class="qdesc">場所指定なしの運要素 / 30pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div></div>
+<div class="card">
+<h3>記録</h3>
+<label>攻略日</label><input type="date">
+<label>歩数</label><input type="number" placeholder="例：18452">
+<label>移動距離 km</label><input type="number" step="0.1" placeholder="例：12.5">
+<label>消費カロリー kcal</label><input type="number" placeholder="例：650">
+<label>感想</label><textarea placeholder="感想を書く"></textarea>
+</div>
+</section><section class="panel" id="panel-tama">
+<div class="card hero">
+<div><h2>多摩市</h2><div class="small">距離帯：25〜30km / 距離倍率：×3.5</div></div>
+<div class="stars">☆☆☆☆</div>
+</div>
+<div class="card"><h3>クエスト</h3><div class="quest">
+<div class="qhead"><span class="badge main">メイン</span><span class="qtitle">多摩市役所</span></div>
+<div class="qdesc">市役所に到達して写真撮影 / 10pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge easy">サブ1</span><span class="qtitle">多摩中央公園</span></div>
+<div class="qdesc">市内の中心的な公園 / 10pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge normal">サブ2</span><span class="qtitle">パルテノン多摩周辺</span></div>
+<div class="qdesc">多摩ニュータウンらしい代表スポット / 20pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge hard">サブ3</span><span class="qtitle">多摩市内でハローキティ関連・季節の花を発見</span></div>
+<div class="qdesc">場所指定なしの運要素 / 30pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div></div>
+<div class="card">
+<h3>記録</h3>
+<label>攻略日</label><input type="date">
+<label>歩数</label><input type="number" placeholder="例：18452">
+<label>移動距離 km</label><input type="number" step="0.1" placeholder="例：12.5">
+<label>消費カロリー kcal</label><input type="number" placeholder="例：650">
+<label>感想</label><textarea placeholder="感想を書く"></textarea>
+</div>
+</section><section class="panel" id="panel-inagi">
+<div class="card hero">
+<div><h2>稲城市</h2><div class="small">距離帯：25〜30km / 距離倍率：×3.5</div></div>
+<div class="stars">☆☆☆☆</div>
+</div>
+<div class="card"><h3>クエスト</h3><div class="quest">
+<div class="qhead"><span class="badge main">メイン</span><span class="qtitle">稲城市役所</span></div>
+<div class="qdesc">市役所に到達して写真撮影 / 10pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge easy">サブ1</span><span class="qtitle">稲城長沼駅周辺メカ系モニュメント</span></div>
+<div class="qdesc">稲城らしい駅前スポット / 10pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge normal">サブ2</span><span class="qtitle">城山公園・ファインタワー周辺</span></div>
+<div class="qdesc">市内の代表スポット / 20pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge hard">サブ3</span><span class="qtitle">稲城市内で梨畑・メカデザイン関連の展示を発見</span></div>
+<div class="qdesc">場所指定なしの運要素 / 30pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div></div>
+<div class="card">
+<h3>記録</h3>
+<label>攻略日</label><input type="date">
+<label>歩数</label><input type="number" placeholder="例：18452">
+<label>移動距離 km</label><input type="number" step="0.1" placeholder="例：12.5">
+<label>消費カロリー kcal</label><input type="number" placeholder="例：650">
+<label>感想</label><textarea placeholder="感想を書く"></textarea>
+</div>
+</section><section class="panel" id="panel-hamura">
+<div class="card hero">
+<div><h2>羽村市</h2><div class="small">距離帯：25〜30km / 距離倍率：×3.5</div></div>
+<div class="stars">☆☆☆☆</div>
+</div>
+<div class="card"><h3>クエスト</h3><div class="quest">
+<div class="qhead"><span class="badge main">メイン</span><span class="qtitle">羽村市役所</span></div>
+<div class="qdesc">市役所に到達して写真撮影 / 10pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge easy">サブ1</span><span class="qtitle">まいまいず井戸</span></div>
+<div class="qdesc">役所から比較的行きやすい歴史スポット / 10pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge normal">サブ2</span><span class="qtitle">羽村取水堰</span></div>
+<div class="qdesc">市内を代表する水辺スポット / 20pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge hard">サブ3</span><span class="qtitle">羽村市内で多摩川の水鳥・魚影を発見</span></div>
+<div class="qdesc">場所指定なしの運要素 / 30pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div></div>
+<div class="card">
+<h3>記録</h3>
+<label>攻略日</label><input type="date">
+<label>歩数</label><input type="number" placeholder="例：18452">
+<label>移動距離 km</label><input type="number" step="0.1" placeholder="例：12.5">
+<label>消費カロリー kcal</label><input type="number" placeholder="例：650">
+<label>感想</label><textarea placeholder="感想を書く"></textarea>
+</div>
+</section><section class="panel" id="panel-hinode">
+<div class="card hero">
+<div><h2>日の出町</h2><div class="small">距離帯：25〜30km / 距離倍率：×3.5</div></div>
+<div class="stars">☆☆☆☆</div>
+</div>
+<div class="card"><h3>クエスト</h3><div class="quest">
+<div class="qhead"><span class="badge main">メイン</span><span class="qtitle">日の出町役場</span></div>
+<div class="qdesc">町役場に到達して写真撮影 / 10pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge easy">サブ1</span><span class="qtitle">日の出町役場周辺の町案内板・モニュメント</span></div>
+<div class="qdesc">役場近くで見つける / 10pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge normal">サブ2</span><span class="qtitle">つるつる温泉周辺</span></div>
+<div class="qdesc">町内の代表的な山側スポット / 20pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge hard">サブ3</span><span class="qtitle">日の出町内でホタル・あじさい・山の生き物を発見</span></div>
+<div class="qdesc">5〜6月向きの運要素 / 30pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div></div>
+<div class="card">
+<h3>記録</h3>
+<label>攻略日</label><input type="date">
+<label>歩数</label><input type="number" placeholder="例：18452">
+<label>移動距離 km</label><input type="number" step="0.1" placeholder="例：12.5">
+<label>消費カロリー kcal</label><input type="number" placeholder="例：650">
+<label>感想</label><textarea placeholder="感想を書く"></textarea>
+</div>
+</section><section class="panel" id="panel-hachioji">
+<div class="card hero">
+<div><h2>八王子市</h2><div class="small">距離帯：30〜35km / 距離倍率：×4.0</div></div>
+<div class="stars">☆☆☆☆</div>
+</div>
+<div class="card"><h3>クエスト</h3><div class="quest">
+<div class="qhead"><span class="badge main">メイン</span><span class="qtitle">八王子市役所</span></div>
+<div class="qdesc">市役所に到達して写真撮影 / 10pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge easy">サブ1</span><span class="qtitle">八王子城跡関連案内・市街地の歴史スポット</span></div>
+<div class="qdesc">役所から比較的行きやすい候補 / 10pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge normal">サブ2</span><span class="qtitle">高尾山</span></div>
+<div class="qdesc">市内を代表するラスボス級スポット / 20pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge hard">サブ3</span><span class="qtitle">八王子市内でムササビ・珍しい山の生き物を発見</span></div>
+<div class="qdesc">運が良ければ見られる要素 / 30pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div></div>
+<div class="card">
+<h3>記録</h3>
+<label>攻略日</label><input type="date">
+<label>歩数</label><input type="number" placeholder="例：18452">
+<label>移動距離 km</label><input type="number" step="0.1" placeholder="例：12.5">
+<label>消費カロリー kcal</label><input type="number" placeholder="例：650">
+<label>感想</label><textarea placeholder="感想を書く"></textarea>
+</div>
+</section><section class="panel" id="panel-akiruno">
+<div class="card hero">
+<div><h2>あきる野市</h2><div class="small">距離帯：30〜35km / 距離倍率：×4.0</div></div>
+<div class="stars">☆☆☆☆</div>
+</div>
+<div class="card"><h3>クエスト</h3><div class="quest">
+<div class="qhead"><span class="badge main">メイン</span><span class="qtitle">あきる野市役所</span></div>
+<div class="qdesc">市役所に到達して写真撮影 / 10pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge easy">サブ1</span><span class="qtitle">秋川駅周辺の案内板・モニュメント</span></div>
+<div class="qdesc">役所から比較的近いスポット / 10pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge normal">サブ2</span><span class="qtitle">秋川渓谷</span></div>
+<div class="qdesc">市内を代表する自然スポット / 20pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge hard">サブ3</span><span class="qtitle">あきる野市内でホタル・川魚・渓谷の生き物を発見</span></div>
+<div class="qdesc">5〜6月向きの運要素 / 30pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div></div>
+<div class="card">
+<h3>記録</h3>
+<label>攻略日</label><input type="date">
+<label>歩数</label><input type="number" placeholder="例：18452">
+<label>移動距離 km</label><input type="number" step="0.1" placeholder="例：12.5">
+<label>消費カロリー kcal</label><input type="number" placeholder="例：650">
+<label>感想</label><textarea placeholder="感想を書く"></textarea>
+</div>
+</section><section class="panel" id="panel-ome">
+<div class="card hero">
+<div><h2>青梅市</h2><div class="small">距離帯：35〜40km / 距離倍率：×4.5</div></div>
+<div class="stars">☆☆☆☆</div>
+</div>
+<div class="card"><h3>クエスト</h3><div class="quest">
+<div class="qhead"><span class="badge main">メイン</span><span class="qtitle">青梅市役所</span></div>
+<div class="qdesc">市役所に到達して写真撮影 / 10pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge easy">サブ1</span><span class="qtitle">青梅宿・昭和レトロ系看板</span></div>
+<div class="qdesc">市街地で見つけやすい青梅らしいスポット / 10pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge normal">サブ2</span><span class="qtitle">御岳渓谷</span></div>
+<div class="qdesc">市内を代表する自然スポット / 20pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge hard">サブ3</span><span class="qtitle">青梅市内でカモシカ・ヤマセミ・珍しい山の生き物を発見</span></div>
+<div class="qdesc">運要素強め / 30pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div></div>
+<div class="card">
+<h3>記録</h3>
+<label>攻略日</label><input type="date">
+<label>歩数</label><input type="number" placeholder="例：18452">
+<label>移動距離 km</label><input type="number" step="0.1" placeholder="例：12.5">
+<label>消費カロリー kcal</label><input type="number" placeholder="例：650">
+<label>感想</label><textarea placeholder="感想を書く"></textarea>
+</div>
+</section><section class="panel" id="panel-machida">
+<div class="card hero">
+<div><h2>町田市</h2><div class="small">距離帯：35〜40km / 距離倍率：×4.5</div></div>
+<div class="stars">☆☆☆☆</div>
+</div>
+<div class="card"><h3>クエスト</h3><div class="quest">
+<div class="qhead"><span class="badge main">メイン</span><span class="qtitle">町田市役所</span></div>
+<div class="qdesc">市役所に到達して写真撮影 / 10pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge easy">サブ1</span><span class="qtitle">町田シバヒロ周辺</span></div>
+<div class="qdesc">役所から近い広場・イベント系スポット / 10pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge normal">サブ2</span><span class="qtitle">薬師池公園</span></div>
+<div class="qdesc">市内を代表する花と歴史のスポット / 20pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge hard">サブ3</span><span class="qtitle">町田市内で花しょうぶ・あじさいの見頃を発見</span></div>
+<div class="qdesc">5月下旬〜6月上旬向き / 30pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div></div>
+<div class="card">
+<h3>記録</h3>
+<label>攻略日</label><input type="date">
+<label>歩数</label><input type="number" placeholder="例：18452">
+<label>移動距離 km</label><input type="number" step="0.1" placeholder="例：12.5">
+<label>消費カロリー kcal</label><input type="number" placeholder="例：650">
+<label>感想</label><textarea placeholder="感想を書く"></textarea>
+</div>
+</section><section class="panel" id="panel-okutama">
+<div class="card hero">
+<div><h2>奥多摩町</h2><div class="small">距離帯：40km以上 / 距離倍率：×5.0</div></div>
+<div class="stars">☆☆☆☆</div>
+</div>
+<div class="card"><h3>クエスト</h3><div class="quest">
+<div class="qhead"><span class="badge main">メイン</span><span class="qtitle">奥多摩町役場</span></div>
+<div class="qdesc">町役場に到達して写真撮影 / 10pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge easy">サブ1</span><span class="qtitle">奥多摩駅周辺の観光案内・モニュメント</span></div>
+<div class="qdesc">役場から比較的行きやすいスポット / 10pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge normal">サブ2</span><span class="qtitle">奥多摩湖・小河内ダム</span></div>
+<div class="qdesc">町内を代表する大自然スポット / 20pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge hard">サブ3</span><span class="qtitle">奥多摩町内でニホンカモシカ・渓谷の絶景を発見</span></div>
+<div class="qdesc">ラスボス級の運要素 / 30pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div></div>
+<div class="card">
+<h3>記録</h3>
+<label>攻略日</label><input type="date">
+<label>歩数</label><input type="number" placeholder="例：18452">
+<label>移動距離 km</label><input type="number" step="0.1" placeholder="例：12.5">
+<label>消費カロリー kcal</label><input type="number" placeholder="例：650">
+<label>感想</label><textarea placeholder="感想を書く"></textarea>
+</div>
+</section><section class="panel" id="panel-hinohara">
+<div class="card hero">
+<div><h2>檜原村</h2><div class="small">距離帯：40km以上 / 距離倍率：×5.0</div></div>
+<div class="stars">☆☆☆☆</div>
+</div>
+<div class="card"><h3>クエスト</h3><div class="quest">
+<div class="qhead"><span class="badge main">メイン</span><span class="qtitle">檜原村役場</span></div>
+<div class="qdesc">村役場に到達して写真撮影 / 10pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge easy">サブ1</span><span class="qtitle">檜原村郷土資料館周辺</span></div>
+<div class="qdesc">役場から比較的行きやすいスポット / 10pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge normal">サブ2</span><span class="qtitle">払沢の滝</span></div>
+<div class="qdesc">村内を代表する滝スポット / 20pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div>
+<div class="quest">
+<div class="qhead"><span class="badge hard">サブ3</span><span class="qtitle">檜原村内でオオルリ・サンコウチョウ・幻想的な渓谷風景を発見</span></div>
+<div class="qdesc">ラスボス級の運要素 / 30pt</div>
+<label class="checkrow"><input type="checkbox">達成</label>
+<label class="filelabel">写真<input type="file" accept="image/*"></label>
+</div></div>
+<div class="card">
+<h3>記録</h3>
+<label>攻略日</label><input type="date">
+<label>歩数</label><input type="number" placeholder="例：18452">
+<label>移動距離 km</label><input type="number" step="0.1" placeholder="例：12.5">
+<label>消費カロリー kcal</label><input type="number" placeholder="例：650">
+<label>感想</label><textarea placeholder="感想を書く"></textarea>
+</div>
+</section>
+</div>
+</main>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function() {
+    navigator.serviceWorker.register('./service-worker.js').catch(function(err) {
+      console.log('ServiceWorker registration failed:', err);
+    });
+  });
+}
+</script>
+
+</body>
+</html>
